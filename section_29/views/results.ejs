@@ -1,0 +1,26 @@
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+<main>
+  <% if (heading) { %>
+    <h1 class="page-title"><%= heading %></h1>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice" role="alert"><%= error %></p>
+  <% } %>
+  <% if (note) { %>
+    <p class="note"><%= note %></p>
+  <% } %>
+  <% if (drinks.length) { %>
+    <ul class="grid">
+      <% drinks.forEach(function (drink) { %>
+        <li>
+          <a class="tile" href="/drink/<%= drink.id %>">
+            <img src="<%= drink.image %>" alt="" loading="lazy">
+            <span><%= drink.name %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include("partials/footer") %>

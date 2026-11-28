@@ -1,0 +1,21 @@
+<header class="top">
+  <a class="brand" href="/">Last Call</a>
+  <p class="tagline">Cocktail recipes, looked up when you ask for them.</p>
+
+  <div class="search-row">
+    <form class="search" action="/" method="get">
+      <label class="sr-only" for="q">Cocktail name</label>
+      <input id="q" type="search" name="q" value="<%= query %>" maxlength="80" placeholder="Margarita, negroni, old fashioned" required>
+      <button type="submit">Find</button>
+    </form>
+    <a class="button ghost" href="/random">Surprise me</a>
+  </div>
+
+  <p class="examples">Try <a href="/?q=margarita">margarita</a>, <a href="/?q=mojito">mojito</a>, or <a href="/?q=negroni">negroni</a>.</p>
+
+  <nav class="letters" aria-label="Browse by first letter">
+    <% letters.forEach(function (letter) { %>
+      <a href="/letter/<%= letter %>"<% if (activeLetter === letter) { %> aria-current="page"<% } %>><%= letter %></a>
+    <% }) %>
+  </nav>
+</header>

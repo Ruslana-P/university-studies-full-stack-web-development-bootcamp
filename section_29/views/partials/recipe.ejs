@@ -1,0 +1,39 @@
+<article class="recipe">
+  <% if (drink.image) { %>
+    <img src="<%= drink.image %>" alt="<%= drink.name %>">
+  <% } %>
+  <div>
+    <% if (kicker) { %>
+      <p class="kicker"><%= kicker %></p>
+    <% } %>
+    <h1><%= drink.name %></h1>
+    <p class="pills">
+      <% if (drink.category) { %><span><%= drink.category %></span><% } %>
+      <% if (drink.alcoholic) { %><span><%= drink.alcoholic %></span><% } %>
+      <% if (drink.glass) { %><span><%= drink.glass %></span><% } %>
+    </p>
+
+    <% if (drink.ingredients.length) { %>
+      <h2>Ingredients</h2>
+      <ul class="ingredients">
+        <% drink.ingredients.forEach(function (item) { %>
+          <li<% if (!item.measure) { %> class="plain"<% } %>>
+            <% if (item.measure) { %>
+              <span class="measure"><%= item.measure %></span>
+            <% } %>
+            <span><%= item.name %></span>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <% if (drink.instructions) { %>
+      <h2>Method</h2>
+      <p class="method"><%= drink.instructions %></p>
+    <% } %>
+
+    <% if (another) { %>
+      <p class="again"><a class="button" href="/random">Another drink</a></p>
+    <% } %>
+  </div>
+</article>
