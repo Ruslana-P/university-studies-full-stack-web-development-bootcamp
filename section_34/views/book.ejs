@@ -1,0 +1,27 @@
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+<main>
+  <p class="back"><a href="/">All books</a></p>
+  <article class="note">
+    <% if (book.coverLarge) { %>
+      <img class="cover large" src="<%= book.coverLarge %>" alt="<%= book.title %>">
+    <% } else { %>
+      <span class="cover large missing" aria-hidden="true"></span>
+    <% } %>
+    <div>
+      <h1><%= book.title %></h1>
+      <p class="author"><%= book.author %></p>
+      <p class="meta">
+        <span><%= book.rating %>/10</span>
+        <% if (book.dateLabel) { %><span><%= book.dateLabel %></span><% } %>
+      </p>
+      <p class="tools"><a href="/books/<%= book.id %>/edit">Edit this note</a></p>
+    </div>
+  </article>
+  <div class="prose"><%= book.notes %></div>
+  <form class="danger-form" method="post" action="/books/<%= book.id %>/delete">
+    <p>Deleting removes this book and its notes from the database.</p>
+    <button type="submit">Delete this book</button>
+  </form>
+</main>
+<%- include("partials/footer") %>

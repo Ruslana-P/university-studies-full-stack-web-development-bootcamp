@@ -1,0 +1,35 @@
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+<main>
+  <p class="sort">
+    Sort by
+    <a href="/?sort=rating"<% if (sort === "rating") { %> aria-current="page"<% } %>>rating</a>
+    <a href="/?sort=recent"<% if (sort === "recent") { %> aria-current="page"<% } %>>recency</a>
+    <a href="/?sort=title"<% if (sort === "title") { %> aria-current="page"<% } %>>title</a>
+  </p>
+
+  <% if (!books.length) { %>
+    <p class="empty">No books yet. <a href="/books/new">Add the last one you finished.</a></p>
+  <% } else { %>
+    <ul class="books">
+      <% books.forEach(function (book) { %>
+        <li>
+          <a class="book-row" href="/books/<%= book.id %>">
+            <% if (book.cover) { %>
+              <img class="cover" src="<%= book.cover %>" alt="">
+            <% } else { %>
+              <span class="cover missing" aria-hidden="true"></span>
+            <% } %>
+            <span class="identity">
+              <span class="name"><%= book.title %></span>
+              <span class="author"><%= book.author %></span>
+            </span>
+            <span class="rating"><%= book.rating %>/10</span>
+            <span class="when"><%= book.dateLabel || "No date" %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include("partials/footer") %>

@@ -1,0 +1,37 @@
+<%- include("partials/head") %>
+<%- include("partials/header") %>
+<main>
+  <h1>Add a book</h1>
+  <form class="search" action="/books/new" method="get">
+    <label for="q">Title or author</label>
+    <div class="search-row">
+      <input id="q" type="search" name="q" value="<%= query %>" maxlength="120" required>
+      <button type="submit">Search</button>
+    </div>
+  </form>
+
+  <% if (error) { %>
+    <p class="notice" role="alert"><%= error %></p>
+  <% } %>
+
+  <% if (results.length) { %>
+    <ul class="results">
+      <% results.forEach(function (book) { %>
+        <li>
+          <a class="result" href="<%= book.href %>">
+            <% if (book.cover) { %>
+              <img class="cover" src="<%= book.cover %>" alt="">
+            <% } else { %>
+              <span class="cover missing" aria-hidden="true"></span>
+            <% } %>
+            <span>
+              <span class="name"><%= book.title %></span>
+              <span class="author"><%= book.author %><% if (book.year) { %>, <%= book.year %><% } %></span>
+            </span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include("partials/footer") %>
